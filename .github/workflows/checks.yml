@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: index.html matches the source files
+        run: node build.mjs --check
       - name: App loads (syntax check)
         run: node tests/syntax-check.mjs
       - name: Sync tests

@@ -19,10 +19,11 @@ MitoForge is one person's real training and food history. A bad change here can 
 
 ## Every pull request
 
-1. Raise the build label (`MF_BUILD_LABEL` in `index.html`). The app compares the running build with the live page to offer updates.
+1. Raise the build label (`MF_BUILD_LABEL`, found with `INDEX.md`, then rebuild). The app compares the running build with the live page to offer updates.
 2. If you change which files the offline shell caches, raise `CACHE` in `sw.js`.
 3. Run the checks and make sure they pass:
    ```
+   node build.mjs --check
    node tests/syntax-check.mjs
    node drive-sync/sync.test.js
    node drive-sync/merge-sync.test.js
@@ -33,9 +34,15 @@ MitoForge is one person's real training and food history. A bad change here can 
 4. Phone-size browser checks are in `tests/`. They need Playwright and a local server. Run the one for the area you changed, and describe what you saw.
 5. Do not claim something works unless you ran it. Say what you could not test.
 
-## Working in `index.html`
+## Working in the source files (not in `index.html`)
 
-The file is very large (about 1.5 MB). Do not read it whole. Search for the function or key you need and read only that part. If an edit would need more than a few hundred lines, stop and ask Brent first.
+`index.html` is now a built file (about 1.5 MB). Do not edit it by hand and do not read it whole.
+
+- The app code lives in `src/app/`, in numbered files of roughly 25 KB each (a few big screens are larger because one screen is one block of code).
+- `src/INDEX.md` lists which file holds which function. Look there first, then open only that file.
+- The page around the app code (styles, React, other small scripts) is `src/shell.html`. The order of the app files is `src/app/ORDER.txt`.
+- After any change in `src/`, run `node build.mjs` and commit `index.html` together with your source change. The automatic check fails if `index.html` and `src/` disagree.
+- If a change needs more than a few hundred lines, stop and ask Brent first.
 
 ## If something goes wrong
 
