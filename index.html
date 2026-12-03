@@ -24355,7 +24355,7 @@ function mfAvgGrade(e) {
     est: true
   } : null;
 }
-const MF_BUILD_LABEL = "Build 46 · Nov 26";
+const MF_BUILD_LABEL = "Build 47 · Dec 3";
 function mfCardioSummary(e) {
   const a = [`${e.duration} min`];
   if (e.distance) a.push(`${e.distance} ${e.distanceUnit || "mi"}`);
@@ -30932,9 +30932,47 @@ function mfRepairStrPackages() {
   }
 }
 window.mfRepairStrPackages = mfRepairStrPackages;
+// Repair v3 (Build 47). The v2 repair was undone by Drive sync: same id + same number of filled fields = Drive's old copy wins.
+// This adds a "fixedAt" field so the repaired copy is the more complete one and survives the merge. Order is not touched.
+function mfRepairStrPackagesV3() {
+  try {
+    if (loadLS("mf_pkg_repair_v3_done", false)) return false;
+    const cur = loadLS("mf_str_templates", null);
+    if (!Array.isArray(cur)) return false;
+    const starts = (t, p) => t && typeof t.name === "string" && t.name.startsWith(p);
+    const lowerB = cur.find(t => starts(t, "Lower B"));
+    const upperB = cur.find(t => starts(t, "Upper B"));
+    if (!lowerB && !upperB) return false;
+    saveLS("mf_str_templates_backup_pkgfix3", cur);
+    const renameEx = { "Neutral-Grip Lat Pulldown": "Neutral-Grip Pulldown", "Rear Delt Raise": "Rear-Delt Raise" };
+    const now = Date.now();
+    const next = cur.map(t => {
+      if (t === lowerB) return {
+        ...t,
+        name: "Lower B · hinge (from Nov 8)",
+        exercises: ["Barbell RDL", "Step-Up (Slow Step-Down)", "Step Down", "Pallof Press", "Single-Arm KB RDL", "KB Snatch", "KB Swing"],
+        fixedAt: now
+      };
+      if (t === upperB && Array.isArray(t.exercises)) return {
+        ...t,
+        exercises: t.exercises.map(n => renameEx[n] || n),
+        fixedAt: now
+      };
+      return t;
+    });
+    saveLS("mf_str_templates", next);
+    saveLS("mf_pkg_repair_v3_done", true);
+    window.__mfPkgRepaired = true;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+window.mfRepairStrPackagesV3 = mfRepairStrPackagesV3;
 let mfRoot = null;
 mfBoot(function () {
   mfRepairStrPackages();
+  mfRepairStrPackagesV3();
   if (mfRoot) mfRoot.unmount();
   mfRoot = ReactDOM.createRoot(document.getElementById('root'));
   mfRoot.render(React.createElement(MfGuard, {
