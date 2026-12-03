@@ -42,7 +42,7 @@ MfDriveSync, MfAISettings, BackupPanel, mfWorkoutDeleteLabel, mfRemoveOneLogEntr
 
 WhyItWorks, CreateNextWorkout, ExerciseSearch, STORAGE_KEY_STR_TEMPLATES, STORAGE_KEY_STR_PACKAGES, MfRestPresets, MfGymSets, StrengthTab
 
-## 11-wake-lock.js  (36 KB)
+## 11-wake-lock.js  (37 KB)
 
 _wakeLock, requestWakeLock, releaseWakeLock, playBeep, beepDone, beepWarning, vibrateAlert, alertDone, alertWarning, WorkoutTimers, STORAGE_KEY_KB_TEMPLATES, TrainingTab, KBTab
 
