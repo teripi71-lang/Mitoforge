@@ -231,7 +231,8 @@ function TrainingTab({
 }) {
   const kbProps = renderKb;
   const pid = profile?.id;
-  const modes = [["strength", "Strength"], ...(kbProps ? [["hybrid", "Hybrid"], ["circuit", "KB Circuit"]] : [])];
+  // Hybrid button hidden on purpose (Dec 3): the code and saved data stay. To bring it back, add ["hybrid", "Hybrid"] before "circuit".
+  const modes = [["strength", "Strength"], ...(kbProps ? [["circuit", "KB Circuit"]] : [])];
   const [mode, setMode] = useState(() => {
     const m = loadLS(pid ? pk(pid, "train_mode") : "_train_mode", "strength");
     return modes.some(x => x[0] === m) ? m : "strength";
